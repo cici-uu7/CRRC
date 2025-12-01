@@ -8,6 +8,8 @@ class Log:
         self.best_accuracy = 0.0
         self.log_each = log_each
         self.epoch = initial_epoch
+        self.is_train = False  # Initialize is_train
+        self.epoch_state = {"loss": 0.0, "accuracy": 0.0, "steps": 0}  # Initialize epoch_state
 
     def train(self, len_dataset: int) -> None:
         self.epoch += 1
@@ -32,6 +34,9 @@ class Log:
             self._eval_step(loss, accuracy)
 
     def flush(self) -> None:
+        if self.epoch_state["steps"] == 0:
+            return
+
         if self.is_train:
             loss = self.epoch_state["loss"] / self.epoch_state["steps"]
             accuracy = self.epoch_state["accuracy"] / self.epoch_state["steps"]
